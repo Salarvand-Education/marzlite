@@ -19,6 +19,17 @@ A lightweight Rust replacement for the [Marzban](https://github.com/Gozargah/Mar
 
 The crates sit side by side and `panel` depends on the others by relative path. There is no workspace file at the root.
 
+## Install on a fresh server
+
+Ubuntu 22.04 or 24.04, x86_64 or arm64:
+
+```sh
+sudo ./install.sh --domain panel.example.com   # DNS must point here and port 80 be open
+sudo marzlite cli --env /opt/marzban/.env admin create -u admin --sudo
+```
+
+It installs Docker with MySQL 9.7, Xray 25.6.8, the `marzlite` systemd service and `/opt/marzban/.env` (all settings are listed there). Add `--binary <path>` to skip building from source. For upgrades see `UPGRADE.md`.
+
 ## Build
 
 Needs a current stable Rust toolchain.

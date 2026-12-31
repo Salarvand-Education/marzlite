@@ -31,3 +31,26 @@ jobs:
         run: |
           cargo build --locked --all-targets
           cargo test --locked
+
+  install-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n install.sh && shellcheck -S warning -e SC1091 install.sh
+
+  fresh-install:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+        working-directory: panel
+      - run: sudo ./install.sh --binary "$PWD/panel/target/release/marzlite"
+      - name: Admin login, core and user check
+        run: |
+          sudo env MARZBAN_ADMIN_PASSWORD=Ci-only-pass-123 marzlite cli --env /opt/marzban/.env admin create -u admin --sudo
+          token=$(curl -sSf -d 'username=admin&password=Ci-only-pass-123' http://127.0.0.1:8000/api/admin/token | jq -r .access_token)
+          auth="Authorization: Bearer $token"
+          curl -sSf -H "$auth" http://127.0.0.1:8000/api/core | jq -e .started
+          curl -sSf -H "$auth" -H 'Content-Type: application/json' -d '{"username":"ci_user","proxies":{"shadowsocks":{}},"inbounds":{}}' http://127.0.0.1:8000/api/user | jq -e '.status == "active"'
+      - if: failure()
+        run: sudo journalctl -u marzlite -n 60 --no-pager

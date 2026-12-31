@@ -48,8 +48,8 @@ jobs:
       - name: MySQL tuning is applied
         run: |
           cd /opt/marzban
-          sudo docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse "select @@performance_schema, @@mysqlx, @@innodb_buffer_pool_size, @@innodb_redo_log_capacity, @@max_connections"' | tee /tmp/tune
-          grep -qx "$(printf '0\t0\t33554432\t16777216\t30')" /tmp/tune
+          sudo docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse "select @@performance_schema, (select plugin_status from information_schema.plugins where plugin_name = \"mysqlx\"), @@innodb_buffer_pool_size, @@innodb_redo_log_capacity, @@max_connections"' | tee /tmp/tune
+          grep -qx "$(printf '0\tDISABLED\t33554432\t16777216\t30')" /tmp/tune
       - name: Admin login, core and user check
         run: |
           sudo env MARZBAN_ADMIN_PASSWORD=Ci-only-pass-123 marzlite cli --env /opt/marzban/.env admin create -u admin --sudo

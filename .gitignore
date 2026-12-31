@@ -1,0 +1,32 @@
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+
+# Configuration and secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+.vault/
+
+# Databases, dumps and server backups
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+*.sql
+*.sql.gz
+# keep schema or migration files that belong to the code
+!**/src/**/*.sql
+!**/migrations/*.sql
+ac-backup-*
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+*.log

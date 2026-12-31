@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  crate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        crate: [panel, xray-ctl, subgen, marzdash]
+    steps:
+      - uses: actions/checkout@v4
+      # The source lands later. Until then each job passes with a notice.
+      - id: src
+        run: |
+          if [ -f "${{ matrix.crate }}/Cargo.toml" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          elif [ -f panel/Cargo.toml ]; then
+            echo "::error::panel/ is here but ${{ matrix.crate }}/ is missing"
+            exit 1
+          else
+            echo "::notice::${{ matrix.crate }}/ not pushed yet, nothing to build"
+          fi
+      - if: steps.src.outputs.found == 'true'
+        uses: dtolnay/rust-toolchain@stable
+      - if: steps.src.outputs.found == 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.crate }}
+      - if: steps.src.outputs.found == 'true'
+        working-directory: ${{ matrix.crate }}
+        run: |
+          cargo build --locked --all-targets
+          cargo test --locked

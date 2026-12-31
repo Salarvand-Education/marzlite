@@ -7,7 +7,7 @@ services:
     restart: always
     env_file: .env
     network_mode: host
-    command: --bind-address=127.0.0.1 --mysqlx-bind-address=127.0.0.1 --disable-log-bin
+    command: --bind-address=127.0.0.1 --disable-log-bin
     volumes:
       - /var/lib/marzban/mysql:/var/lib/mysql
       - /opt/marzban/mysql-tune.cnf:/etc/mysql/conf.d/tune.cnf:ro

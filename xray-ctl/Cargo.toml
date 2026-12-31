@@ -1,0 +1,19 @@
+[package]
+name = "xray-ctl"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+description = "Xray-core user/traffic control over gRPC and a core process supervisor"
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "process", "sync", "time", "io-util", "macros", "net"] }
+tonic = { version = "0.12", default-features = false, features = ["codegen", "prost", "channel"] }
+prost = "0.13"
+serde_json = { version = "1", features = ["preserve_order"] }
+libc = "0.2"
+tower = { version = "0.5", features = ["util"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tonic = { version = "0.12", default-features = false, features = ["transport", "codegen", "prost", "channel"] }

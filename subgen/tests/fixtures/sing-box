@@ -1,0 +1,260 @@
+{
+    "log": {
+        "level": "warn",
+        "timestamp": false
+    },
+    "dns": {
+        "servers": [
+            {
+                "tag": "dns-remote",
+                "address": "1.1.1.2",
+                "detour": "proxy"
+            },
+            {
+                "tag": "dns-local",
+                "address": "local",
+                "detour": "direct"
+            }
+        ],
+        "rules": [
+            {
+                "outbound": "any",
+                "server": "dns-local"
+            }
+        ],
+        "final": "dns-remote"
+    },
+    "inbounds": [
+        {
+            "type": "tun",
+            "tag": "tun-in",
+            "interface_name": "sing-tun",
+            "address": [
+                "172.19.0.1/30",
+                "fdfe:dcba:9876::1/126"
+            ],
+            "auto_route": true,
+            "route_exclude_address": [
+                "192.168.0.0/16",
+                "10.0.0.0/8",
+                "169.254.0.0/16",
+                "172.16.0.0/12",
+                "fe80::/10",
+                "fc00::/7"
+            ]
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "selector",
+            "tag": "proxy",
+            "outbounds": [
+                "Best Latency",
+                "\ud83c\uddeb\ud83c\uddee \u0641\u0627\u0631\u0633\u06cc: sample_user / 2.0 GB",
+                "\ud83c\uddeb\ud83c\uddee \u0641\u0627\u0631\u0633\u06cc: sample_user / 2.0 GB (2)",
+                "Reality On-Hold (2/2d 3h)",
+                "Upgrade VLESS",
+                "VMess @ \u0645\u0648\u0642\u0639\u06cc\u062a",
+                "Trojan",
+                "on"
+            ],
+            "interrupt_exist_connections": true
+        },
+        {
+            "type": "urltest",
+            "tag": "Best Latency",
+            "outbounds": [
+                "\ud83c\uddeb\ud83c\uddee \u0641\u0627\u0631\u0633\u06cc: sample_user / 2.0 GB",
+                "\ud83c\uddeb\ud83c\uddee \u0641\u0627\u0631\u0633\u06cc: sample_user / 2.0 GB (2)",
+                "Reality On-Hold (2/2d 3h)",
+                "Upgrade VLESS",
+                "VMess @ \u0645\u0648\u0642\u0639\u06cc\u062a",
+                "Trojan",
+                "on"
+            ]
+        },
+        {
+            "type": "direct",
+            "tag": "direct"
+        },
+        {
+            "type": "vless",
+            "tag": "\ud83c\uddeb\ud83c\uddee \u0641\u0627\u0631\u0633\u06cc: sample_user / 2.0 GB",
+            "server": "edge.example.test",
+            "server_port": 443,
+            "transport": {
+                "headers": {
+                    "Host": "headers.example.test"
+                },
+                "path": "/ws",
+                "max_early_data": 2048,
+                "early_data_header_name": "Sec-WebSocket-Protocol",
+                "type": "ws"
+            },
+            "tls": {
+                "enabled": true,
+                "server_name": "name.example.test",
+                "alpn": [
+                    "h2",
+                    "http/1.1"
+                ]
+            },
+            "multiplex": {
+                "enabled": false,
+                "protocol": "h2mux",
+                "max_streams": 8
+            },
+            "uuid": "01234567-89ab-4def-8123-456789abcdef"
+        },
+        {
+            "type": "vless",
+            "tag": "\ud83c\uddeb\ud83c\uddee \u0641\u0627\u0631\u0633\u06cc: sample_user / 2.0 GB (2)",
+            "server": "edge.example.test",
+            "server_port": 443,
+            "transport": {
+                "headers": {},
+                "path": "/secondary",
+                "type": "ws"
+            },
+            "tls": {
+                "enabled": true,
+                "server_name": ""
+            },
+            "multiplex": {
+                "enabled": false,
+                "protocol": "h2mux",
+                "max_streams": 8
+            },
+            "uuid": "01234567-89ab-4def-8123-456789abcdef"
+        },
+        {
+            "type": "vless",
+            "tag": "Reality On-Hold (2/2d 3h)",
+            "server": "edge.example.test",
+            "server_port": 443,
+            "flow": "xtls-rprx-vision",
+            "tls": {
+                "enabled": true,
+                "server_name": "raw.example.test",
+                "reality": {
+                    "enabled": true,
+                    "public_key": "synthetic-public-field",
+                    "short_id": "a1b2"
+                },
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "multiplex": {
+                "enabled": false,
+                "protocol": "h2mux",
+                "max_streams": 8
+            },
+            "uuid": "01234567-89ab-4def-8123-456789abcdef"
+        },
+        {
+            "type": "vless",
+            "tag": "Upgrade VLESS",
+            "server": "edge.example.test",
+            "server_port": 443,
+            "transport": {
+                "headers": {},
+                "host": "upgrade.example.test",
+                "path": "/upgrade",
+                "type": "httpupgrade"
+            },
+            "multiplex": {
+                "enabled": false,
+                "protocol": "h2mux",
+                "max_streams": 8
+            },
+            "uuid": "01234567-89ab-4def-8123-456789abcdef"
+        },
+        {
+            "type": "vmess",
+            "tag": "VMess @ \u0645\u0648\u0642\u0639\u06cc\u062a",
+            "server": "edge.example.test",
+            "server_port": 443,
+            "transport": {
+                "idle_timeout": "15s",
+                "ping_timeout": "15s",
+                "permit_without_stream": false,
+                "service_name": "test",
+                "type": "grpc"
+            },
+            "tls": {
+                "enabled": true,
+                "server_name": "grpc.example.test"
+            },
+            "multiplex": {
+                "enabled": false,
+                "protocol": "h2mux",
+                "max_streams": 8
+            },
+            "uuid": "11234567-89ab-4def-8123-456789abcdef"
+        },
+        {
+            "type": "trojan",
+            "tag": "Trojan",
+            "server": "edge.example.test",
+            "server_port": 443,
+            "transport": {
+                "idle_timeout": "15s",
+                "ping_timeout": "15s",
+                "method": "GET",
+                "headers": {},
+                "host": [],
+                "path": "/h2",
+                "type": "http"
+            },
+            "tls": {
+                "enabled": true,
+                "server_name": "tls.example.test",
+                "alpn": [
+                    "h2"
+                ]
+            },
+            "multiplex": {
+                "enabled": false,
+                "protocol": "h2mux",
+                "max_streams": 8
+            },
+            "password": "placeholder:password &"
+        },
+        {
+            "type": "shadowsocks",
+            "tag": "on",
+            "server": "192.0.2.10",
+            "server_port": 443,
+            "multiplex": {
+                "enabled": false,
+                "protocol": "h2mux",
+                "max_streams": 8
+            },
+            "password": "placeholder-only",
+            "method": "chacha20-ietf-poly1305"
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "inbound": "tun-in",
+                "action": "sniff"
+            },
+            {
+                "protocol": "dns",
+                "action": "hijack-dns"
+            }
+        ],
+        "final": "proxy",
+        "auto_detect_interface": true,
+        "override_android_vpn": true
+    },
+    "experimental": {
+        "cache_file": {
+            "enabled": true,
+            "store_rdrc": true
+        }
+    }
+}

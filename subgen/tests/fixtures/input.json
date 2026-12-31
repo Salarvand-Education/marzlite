@@ -1,0 +1,326 @@
+{
+  "user": {
+    "username": "sample_user",
+    "status": "on_hold",
+    "used_traffic": 1073741824,
+    "data_limit": 3221225472,
+    "expire": null,
+    "on_hold_expire_duration": 186401,
+    "data_limit_reset_strategy": "month",
+    "proxies": {
+      "vless": {
+        "id": "01234567-89ab-4def-8123-456789abcdef",
+        "flow": "xtls-rprx-vision"
+      },
+      "vmess": {
+        "id": "11234567-89ab-4def-8123-456789abcdef"
+      },
+      "trojan": {
+        "password": "placeholder:password &"
+      },
+      "shadowsocks": {
+        "password": "placeholder-only",
+        "method": "chacha20-ietf-poly1305"
+      }
+    },
+    "inbounds": {
+      "vmess": [
+        "vmess-grpc"
+      ],
+      "shadowsocks": [
+        "raw-ss"
+      ],
+      "vless": [
+        "upgrade",
+        "core-xhttp",
+        "core-raw",
+        "core-ws"
+      ],
+      "trojan": [
+        "trojan-h2"
+      ]
+    }
+  },
+  "settings": {
+    "status_texts": {
+      "on_hold": "On-Hold"
+    },
+    "server_ip": "192.0.2.10",
+    "server_ipv6": "[2001:db8::10]",
+    "external_config": "",
+    "templates_dir": "",
+    "clash_template": "clash/default.yml",
+    "singbox_template": "singbox/default.json",
+    "v2ray_template": "v2ray/default.json",
+    "sub_page_template": "subscription/index.html",
+    "home_page_template": "home/index.html"
+  },
+  "inbounds": {
+    "core-ws": {
+      "protocol": "vless",
+      "network": "ws",
+      "tls": "tls",
+      "port": 443,
+      "path": "",
+      "sni": [],
+      "host": [],
+      "header_type": "",
+      "heartbeatPeriod": 15
+    },
+    "core-raw": {
+      "protocol": "vless",
+      "network": "raw",
+      "tls": "reality",
+      "port": 443,
+      "path": "",
+      "sni": [],
+      "host": [],
+      "header_type": "",
+      "pbk": "synthetic-public-field",
+      "sid": "a1b2",
+      "fp": "chrome",
+      "spx": "/example"
+    },
+    "core-xhttp": {
+      "protocol": "vless",
+      "network": "xhttp",
+      "tls": "tls",
+      "port": 443,
+      "path": "",
+      "sni": [],
+      "host": [],
+      "header_type": "",
+      "mode": "auto",
+      "scMaxEachPostBytes": 10000,
+      "scStreamUpServerSecs": "10-20",
+      "xmux": {
+        "maxConcurrency": 4
+      },
+      "noGRPCHeader": false
+    },
+    "upgrade": {
+      "protocol": "vless",
+      "network": "httpupgrade",
+      "tls": "none",
+      "port": 443,
+      "path": "",
+      "sni": [],
+      "host": [],
+      "header_type": ""
+    },
+    "vmess-grpc": {
+      "protocol": "vmess",
+      "network": "grpc",
+      "tls": "tls",
+      "port": 443,
+      "path": "",
+      "sni": [],
+      "host": [],
+      "header_type": "",
+      "multiMode": true
+    },
+    "trojan-h2": {
+      "protocol": "trojan",
+      "network": "h2",
+      "tls": "tls",
+      "port": 443,
+      "path": "",
+      "sni": [],
+      "host": [],
+      "header_type": ""
+    },
+    "raw-ss": {
+      "protocol": "shadowsocks",
+      "network": "tcp",
+      "tls": "none",
+      "port": 443,
+      "path": "",
+      "sni": [],
+      "host": [],
+      "header_type": ""
+    }
+  },
+  "hosts": {
+    "core-ws": [
+      {
+        "remark": "🇫🇮 فارسی: {USERNAME} / {DATA_LEFT}",
+        "address": [
+          "edge.example.test"
+        ],
+        "port": null,
+        "path": "/ws?ed=2048",
+        "sni": [
+          "name.example.test"
+        ],
+        "host": [
+          "headers.example.test"
+        ],
+        "alpn": "h2,http/1.1",
+        "fingerprint": "",
+        "tls": null,
+        "allowinsecure": false,
+        "mux_enable": true,
+        "fragment_setting": null,
+        "noise_setting": null,
+        "random_user_agent": false,
+        "use_sni_as_host": false
+      },
+      {
+        "remark": "🇫🇮 فارسی: {USERNAME} / {DATA_LEFT}",
+        "address": [
+          "edge.example.test"
+        ],
+        "port": null,
+        "path": "/secondary",
+        "sni": [],
+        "host": [],
+        "alpn": "",
+        "fingerprint": "",
+        "tls": null,
+        "allowinsecure": false,
+        "mux_enable": false,
+        "fragment_setting": null,
+        "noise_setting": null,
+        "random_user_agent": false,
+        "use_sni_as_host": false
+      }
+    ],
+    "core-raw": [
+      {
+        "remark": "Reality {STATUS_TEXT} ({DAYS_LEFT}/{TIME_LEFT})",
+        "address": [
+          "edge.example.test"
+        ],
+        "port": null,
+        "path": null,
+        "sni": [
+          "raw.example.test"
+        ],
+        "host": [],
+        "alpn": "",
+        "fingerprint": "",
+        "tls": null,
+        "allowinsecure": false,
+        "mux_enable": false,
+        "fragment_setting": "1-5,1-2,1-9",
+        "noise_setting": "rand:5-12,8-25",
+        "random_user_agent": false,
+        "use_sni_as_host": false
+      }
+    ],
+    "core-xhttp": [
+      {
+        "remark": "XHTTP",
+        "address": [
+          "edge.example.test"
+        ],
+        "port": null,
+        "path": "/example?q={TRANSPORT}",
+        "sni": [
+          "xhttp.example.test"
+        ],
+        "host": [],
+        "alpn": "",
+        "fingerprint": "",
+        "tls": null,
+        "allowinsecure": false,
+        "mux_enable": false,
+        "fragment_setting": null,
+        "noise_setting": null,
+        "random_user_agent": false,
+        "use_sni_as_host": false
+      }
+    ],
+    "upgrade": [
+      {
+        "remark": "Upgrade {PROTOCOL}",
+        "address": [
+          "edge.example.test"
+        ],
+        "port": null,
+        "path": "/upgrade",
+        "sni": [
+          "upgrade.example.test"
+        ],
+        "host": [],
+        "alpn": "",
+        "fingerprint": "",
+        "tls": null,
+        "allowinsecure": false,
+        "mux_enable": false,
+        "fragment_setting": null,
+        "noise_setting": null,
+        "random_user_agent": false,
+        "use_sni_as_host": true
+      }
+    ],
+    "vmess-grpc": [
+      {
+        "remark": "VMess @ موقعیت",
+        "address": [
+          "edge.example.test"
+        ],
+        "port": null,
+        "path": "/test/Tun|TunMulti",
+        "sni": [
+          "grpc.example.test"
+        ],
+        "host": [],
+        "alpn": "",
+        "fingerprint": "",
+        "tls": null,
+        "allowinsecure": false,
+        "mux_enable": false,
+        "fragment_setting": null,
+        "noise_setting": null,
+        "random_user_agent": false,
+        "use_sni_as_host": false
+      }
+    ],
+    "trojan-h2": [
+      {
+        "remark": "Trojan",
+        "address": [
+          "edge.example.test"
+        ],
+        "port": null,
+        "path": "/h2",
+        "sni": [
+          "tls.example.test"
+        ],
+        "host": [],
+        "alpn": "",
+        "fingerprint": "",
+        "tls": null,
+        "allowinsecure": false,
+        "mux_enable": false,
+        "fragment_setting": null,
+        "noise_setting": null,
+        "random_user_agent": false,
+        "use_sni_as_host": false
+      }
+    ],
+    "raw-ss": [
+      {
+        "remark": "on",
+        "address": [
+          "{SERVER_IP}"
+        ],
+        "port": null,
+        "path": null,
+        "sni": [],
+        "host": [],
+        "alpn": "",
+        "fingerprint": "",
+        "tls": null,
+        "allowinsecure": false,
+        "mux_enable": false,
+        "fragment_setting": null,
+        "noise_setting": null,
+        "random_user_agent": false,
+        "use_sni_as_host": false
+      }
+    ]
+  },
+  "url": "https://subscription.example.test/sub/placeholder-not-a-real-token"
+}

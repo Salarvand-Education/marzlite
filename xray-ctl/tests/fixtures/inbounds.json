@@ -1,0 +1,343 @@
+[
+ {
+  "tag": "Info",
+  "protocol": "vless",
+  "settings": {
+   "clients": [],
+   "decryption": "none"
+  },
+  "streamSettings": {
+   "network": "xhttp",
+   "security": "tls",
+   "sockopt": {
+    "tcpFastOpen": true,
+    "tcpNoDelay": true,
+    "tcpKeepAliveInterval": 35,
+    "tcpKeepAliveIdle": 105,
+    "tcpUserTimeout": 10000
+   },
+   "tlsSettings": {
+    "serverName": "localhost",
+    "certificates": [
+     {
+      "certificateFile": "__CERT__",
+      "keyFile": "__KEY__"
+     }
+    ],
+    "minVersion": "1.1",
+    "maxVersion": "1.3",
+    "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256"
+   },
+   "xhttpSettings": {
+    "host": "localhost",
+    "mode": "packet-up",
+    "path": "/test-path",
+    "scMaxEachPostBytes": 33554432,
+    "scMaxConcurrentPosts": 2048,
+    "scMinPostsIntervalMs": 1,
+    "xPaddingBytes": "200-3000",
+    "noGRPCHeader": true,
+    "earlyDataHeaderName": "Sec-WebSocket-Protocol",
+    "earlyDataHeaderValue": "generic-stream"
+   }
+  }
+ },
+ {
+  "tag": "Vless AC",
+  "protocol": "vless",
+  "settings": {
+   "clients": [],
+   "decryption": "none"
+  },
+  "streamSettings": {
+   "network": "xhttp",
+   "security": "tls",
+   "sockopt": {
+    "tcpFastOpen": true,
+    "tcpNoDelay": true,
+    "tcpKeepAliveInterval": 35,
+    "tcpKeepAliveIdle": 105,
+    "tcpUserTimeout": 10000
+   },
+   "tlsSettings": {
+    "serverName": "localhost",
+    "certificates": [
+     {
+      "certificateFile": "__CERT__",
+      "keyFile": "__KEY__"
+     }
+    ],
+    "minVersion": "1.1",
+    "maxVersion": "1.3",
+    "cipherSuites": "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256"
+   },
+   "xhttpSettings": {
+    "host": "localhost",
+    "mode": "packet-up",
+    "path": "/test-path",
+    "scMaxEachPostBytes": 33554432,
+    "scMaxConcurrentPosts": 2048,
+    "scMinPostsIntervalMs": 1,
+    "xPaddingBytes": "200-3000",
+    "noGRPCHeader": true,
+    "earlyDataHeaderName": "Sec-WebSocket-Protocol",
+    "earlyDataHeaderValue": "generic-stream"
+   }
+  }
+ },
+ {
+  "tag": "CloudS",
+  "protocol": "vless",
+  "settings": {
+   "clients": [],
+   "decryption": "none"
+  },
+  "streamSettings": {
+   "network": "ws",
+   "security": "tls",
+   "wsSettings": {
+    "acceptProxyProtocol": false,
+    "path": "/test-path",
+    "host": "localhost",
+    "headers": {}
+   },
+   "tlsSettings": {
+    "serverName": "localhost",
+    "minVersion": "1.0",
+    "maxVersion": "1.3",
+    "cipherSuites": "RSA_AES_128_CBC:RSA_AES_256_CBC:RSA_AES_128_GCM:RSA_AES_256_GCM:AES_128_GCM:AES_256_GCM:CHACHA20_POLY1305:ECDHE_ECDSA_AES_128_CBC:ECDHE_ECDSA_AES_256_CBC:ECDHE_RSA_AES_128_CBC:ECDHE_RSA_AES_256_CBC:ECDHE_ECDSA_AES_128_GCM:ECDHE_ECDSA_AES_256_GCM:ECDHE_RSA_AES_128_GCM:ECDHE_RSA_AES_256_GCM:ECDHE_ECDSA_CHACHA20_POLY1305:ECDHE_RSA_CHACHA20_POLY1305",
+    "rejectUnknownSni": false,
+    "disableSystemRoot": false,
+    "enableSessionResumption": false,
+    "alpn": [
+     "h3",
+     "h2",
+     "http/1.1"
+    ],
+    "certificates": [
+     {
+      "certificateFile": "__CERT__",
+      "keyFile": "__KEY__"
+     }
+    ],
+    "settings": {
+     "allowInsecure": true,
+     "fingerprint": "firefox"
+    }
+   }
+  }
+ },
+ {
+  "tag": "Vless Real",
+  "protocol": "vless",
+  "settings": {
+   "clients": [],
+   "decryption": "none"
+  },
+  "streamSettings": {
+   "network": "tcp",
+   "security": "reality",
+   "tcpSettings": {
+    "acceptProxyProtocol": false,
+    "header": {
+     "type": "none"
+    }
+   },
+   "realitySettings": {
+    "show": false,
+    "dest": "__DEST__",
+    "xver": 0,
+    "serverNames": [
+     "localhost"
+    ],
+    "privateKey": "__PVK__",
+    "shortIds": [
+     "0123abcd"
+    ],
+    "spiderX": "/",
+    "fingerprint": "firefox"
+   }
+  }
+ },
+ {
+  "tag": "vless-reality-main",
+  "protocol": "vless",
+  "settings": {
+   "clients": [],
+   "decryption": "none"
+  },
+  "streamSettings": {
+   "network": "xhttp",
+   "security": "reality",
+   "realitySettings": {
+    "show": false,
+    "dest": "__DEST__",
+    "xver": 0,
+    "serverNames": [
+     "localhost"
+    ],
+    "privateKey": "__PVK__",
+    "shortIds": [
+     "0123abcd"
+    ],
+    "maxTimeDiff": 90000,
+    "fingerprint": "chrome"
+   },
+   "xhttpSettings": {
+    "host": "localhost",
+    "mode": "stream-up",
+    "path": "/test-path",
+    "scMaxEachPostBytes": 16777216,
+    "scMaxConcurrentPosts": 1024,
+    "scMinPostsIntervalMs": 1,
+    "xPaddingBytes": "200-2000",
+    "noGRPCHeader": true,
+    "earlyDataHeaderName": "Sec-WebSocket-Protocol",
+    "earlyDataHeaderValue": "stream"
+   },
+   "sockopt": {
+    "tcpFastOpen": true,
+    "tcpNoDelay": true,
+    "tcpKeepAliveInterval": 40,
+    "tcpKeepAliveIdle": 120,
+    "tcpUserTimeout": 10000
+   }
+  }
+ },
+ {
+  "tag": "Vless Xhttp",
+  "protocol": "vless",
+  "settings": {
+   "clients": [],
+   "decryption": "none"
+  },
+  "streamSettings": {
+   "network": "xhttp",
+   "security": "none",
+   "sockopt": {
+    "tcpFastOpen": true,
+    "tcpNoDelay": true,
+    "tcpKeepAliveInterval": 35,
+    "tcpKeepAliveIdle": 105,
+    "tcpUserTimeout": 10000
+   },
+   "xhttpSettings": {
+    "host": "localhost",
+    "mode": "packet-up",
+    "path": "/test-path",
+    "scMaxEachPostBytes": 33554432,
+    "scMaxConcurrentPosts": 2048,
+    "scMinPostsIntervalMs": 1,
+    "xPaddingBytes": "200-3000",
+    "noGRPCHeader": true,
+    "earlyDataHeaderName": "Sec-WebSocket-Protocol",
+    "earlyDataHeaderValue": "generic-stream"
+   }
+  }
+ },
+ {
+  "tag": "vless-tcp-speed",
+  "protocol": "vless",
+  "settings": {
+   "clients": [],
+   "decryption": "none"
+  },
+  "streamSettings": {
+   "network": "tcp",
+   "security": "none",
+   "tcpSettings": {
+    "acceptProxyProtocol": false,
+    "header": {
+     "type": "http",
+     "request": {
+      "version": "1.1",
+      "method": "GET",
+      "path": [
+       "/test-path"
+      ],
+      "headers": {
+       "Host": [
+        "localhost"
+       ],
+       "Connection": [
+        "keep-alive"
+       ],
+       "Accept": [
+        "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+       ],
+       "User-Agent": [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+       ],
+       "Accept-Encoding": [
+        "gzip, deflate, br"
+       ]
+      }
+     },
+     "response": {
+      "version": "1.1",
+      "status": "200",
+      "reason": "OK",
+      "headers": {
+       "Content-Type": [
+        "application/json",
+        "text/html",
+        "application/octet-stream"
+       ],
+       "Server": [
+        "nginx/1.24.0",
+        "cloudflare",
+        "apache/2.4.41"
+       ],
+       "Connection": [
+        "keep-alive"
+       ],
+       "Cache-Control": [
+        "no-cache",
+        "max-age=3600"
+       ]
+      }
+     }
+    }
+   },
+   "sockopt": {
+    "tcpFastOpen": true,
+    "tcpNoDelay": true,
+    "tcpKeepAliveInterval": 30,
+    "tcpKeepAliveIdle": 90,
+    "tcpUserTimeout": 10000
+   }
+  }
+ },
+ {
+  "tag": "vless-httpupgrade-optimized",
+  "protocol": "vless",
+  "settings": {
+   "clients": [],
+   "decryption": "none"
+  },
+  "streamSettings": {
+   "network": "httpupgrade",
+   "httpupgradeSettings": {
+    "path": "/test-path",
+    "host": "localhost",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (compatible; SpeedTest/1.0)",
+     "Cache-Control": "no-cache",
+     "Connection": "Upgrade",
+     "Upgrade": "websocket",
+     "Sec-WebSocket-Version": "13",
+     "Accept-Encoding": "gzip, deflate"
+    }
+   },
+   "security": "none",
+   "sockopt": {
+    "tcpFastOpen": true,
+    "tcpNoDelay": true,
+    "tcpKeepAliveInterval": 25,
+    "tcpKeepAliveIdle": 75,
+    "tcpUserTimeout": 8000
+   }
+  }
+ }
+]

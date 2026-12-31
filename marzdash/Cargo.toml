@@ -1,0 +1,19 @@
+[package]
+name = "marzdash"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+description = "Marzban's web dashboard embedded in the binary, served by an axum router"
+
+[dependencies]
+axum = { version = "0.8", default-features = false }
+include_dir = "0.7"
+sha2 = "0.10"
+
+[dev-dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+# serve example
+
+tower = { version = "0.5", features = ["util"] }
+flate2 = "1"

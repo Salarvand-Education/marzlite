@@ -1,0 +1,21 @@
+syntax = "proto3";
+package xray.app.proxyman.command;
+import "common.proto";
+
+message AddUserOperation { xray.common.User user = 1; }
+message RemoveUserOperation { string email = 1; }
+message AlterInboundRequest {
+  string tag = 1;
+  xray.common.TypedMessage operation = 2;
+}
+message AlterInboundResponse {}
+message GetInboundUserRequest {
+  string tag = 1;
+  string email = 2;
+}
+message GetInboundUserResponse { repeated xray.common.User users = 1; }
+
+service HandlerService {
+  rpc AlterInbound(AlterInboundRequest) returns (AlterInboundResponse);
+  rpc GetInboundUsers(GetInboundUserRequest) returns (GetInboundUserResponse);
+}

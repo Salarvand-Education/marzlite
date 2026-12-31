@@ -1,0 +1,24 @@
+// Trimmed from Xray-core v25.6.8. Field numbers must match upstream. Proto package names
+// of plain messages never go on the wire, so shared types live in one package here.
+syntax = "proto3";
+package xray.common;
+
+message TypedMessage {
+  string type = 1;
+  bytes value = 2;
+}
+message User {
+  uint32 level = 1;
+  string email = 2;
+  TypedMessage account = 3;
+}
+message VlessAccount {
+  string id = 1;
+  string flow = 2;
+}
+message VmessAccount { string id = 1; }
+message TrojanAccount { string password = 1; }
+message ShadowsocksAccount {
+  string password = 1;
+  int32 cipher_type = 2;
+}

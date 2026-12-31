@@ -1,0 +1,48 @@
+[package]
+name = "marzlite"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0"
+
+[dependencies]
+subtle = "2"
+marzlite-tg = { path = "../marzban-tg-next" }
+async-trait = "0.1"
+marzlite-notify = { path = "../marzban-notify" }
+subgen = { path = "../subgen" }
+xray-ctl = { path = "../xray-ctl" }
+marzdash = { path = "../marzdash" }
+marzlite-cli = { path = "../marzban-cli" }
+futures-util = "0.3"
+tokio = { version = "1", features = ["rt-multi-thread","macros","process","signal","time","io-util","sync","net","fs"] }
+axum = { version = "0.8", features = ["ws","multipart"] }
+axum-server = { version = "0.7", features = ["tls-rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring","std","tls12"] }
+mysql = { version = "25", default-features = false, features = ["minimal-rust"] }
+percent-encoding = "2"
+marzlite-billing = { path = "../marzban-billing" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_urlencoded = "0.7"
+bcrypt = "0.16"
+sha2 = "0.10"
+hmac = "0.12"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["std","clock"] }
+rand = "0.8"
+uuid = { version = "1", features = ["v4"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+x509-parser = "0.16"
+tonic = { version = "0.12", default-features = false, features = ["transport","codegen","prost","channel"] }
+prost = "0.13"
+regex = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"

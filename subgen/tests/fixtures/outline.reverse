@@ -1,0 +1,7 @@
+{
+"tag": "on",
+"server_port": 443,
+"server": "192.0.2.10",
+"password": "placeholder-only",
+"method": "chacha20-ietf-poly1305"
+}

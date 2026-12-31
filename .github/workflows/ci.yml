@@ -20,28 +20,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        crate: [panel, xray-ctl, subgen, marzdash]
+        crate: [panel, xray-ctl, subgen, marzdash, marzban-cli, marzban-billing, marzban-notify, marzban-tg-next]
     steps:
       - uses: actions/checkout@v4
-      # The source lands later. Until then each job passes with a notice.
-      - id: src
-        run: |
-          if [ -f "${{ matrix.crate }}/Cargo.toml" ]; then
-            echo "found=true" >> "$GITHUB_OUTPUT"
-          elif [ -f panel/Cargo.toml ]; then
-            echo "::error::panel/ is here but ${{ matrix.crate }}/ is missing"
-            exit 1
-          else
-            echo "::notice::${{ matrix.crate }}/ not pushed yet, nothing to build"
-          fi
-      - if: steps.src.outputs.found == 'true'
-        uses: dtolnay/rust-toolchain@stable
-      - if: steps.src.outputs.found == 'true'
-        uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ${{ matrix.crate }}
-      - if: steps.src.outputs.found == 'true'
-        working-directory: ${{ matrix.crate }}
+      - working-directory: ${{ matrix.crate }}
         run: |
           cargo build --locked --all-targets
           cargo test --locked

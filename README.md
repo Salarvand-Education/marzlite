@@ -2,7 +2,7 @@
 
 A lightweight Rust replacement for the [Marzban](https://github.com/Gozargah/Marzban) panel. It keeps Marzban's API paths, dashboard and subscription links, and works on the existing Marzban MySQL database.
 
-> Status: in development. The source is not in this repository yet.
+> Status: in development. See `panel/README.md` for behaviour differences and what to do before switching a live server.
 
 ## Layout
 
@@ -12,8 +12,12 @@ A lightweight Rust replacement for the [Marzban](https://github.com/Gozargah/Mar
 | `xray-ctl/` | Xray process supervisor and gRPC client |
 | `subgen/` | subscription links and templates |
 | `marzdash/` | Marzban's prebuilt dashboard, embedded in the binary |
+| `marzban-cli/` | admin command line (`marzlite cli`) |
+| `marzban-billing/` | usage billing report |
+| `marzban-notify/` | webhooks and Discord notifications |
+| `marzban-tg-next/` | Telegram bot and backups |
 
-The four crates sit side by side and `panel` depends on the other three by relative path. There is no workspace file at the root.
+The crates sit side by side and `panel` depends on the others by relative path. There is no workspace file at the root.
 
 ## Build
 
@@ -30,7 +34,8 @@ cargo test
 Needs Xray (tested with 25.6.8) and a Marzban MySQL or MariaDB database.
 
 ```sh
-marzlite serve --env /opt/marzban/.env            # --no-xray runs the panel without starting a core
+marzlite serve --env /opt/marzban/.env            # --no-xray is for test fixtures only
+marzlite cli --env /opt/marzban/.env --help
 ```
 
 Do not run marzlite and Marzban against the same database at the same time. To try it, load a dump of the Marzban database into a scratch server and point `SQLALCHEMY_DATABASE_URL` at that. Never commit dumps or `.env` files.
@@ -70,11 +75,29 @@ Read from the `--env` file; variables set in the process environment override it
 | `USE_CUSTOM_JSON_FOR_{V2RAYN,V2RAYNG,STREISAND,HAPP,NPVTUNNEL}` | `false` | the same, per client |
 | `ACTIVE_STATUS_TEXT`, `EXPIRED_STATUS_TEXT`, `LIMITED_STATUS_TEXT`, `DISABLED_STATUS_TEXT`, `ONHOLD_STATUS_TEXT` | English names | status words in remarks |
 | `EXTERNAL_CONFIG` | empty | extra link added to subscriptions |
+| `MARZLITE_AUDITED_SUB_HTML` | empty | path to the reviewed subscription page (kept outside this repository; its digest is pinned). Unset or invalid: built-in script-free page |
 | `SERVER_IP`, `SERVER_IPV6` | empty | value of the `{SERVER_IP}` placeholders |
 | `USERS_AUTODELETE_DAYS` | `-1` (off) | delete expired users after this many days |
 | `USER_AUTODELETE_INCLUDE_LIMITED_ACCOUNTS` | `false` | |
 | `JOB_RECORD_USER_USAGES_INTERVAL` | `10` | seconds between traffic reads |
 | `JOB_REVIEW_USERS_INTERVAL` | `10` | seconds between quota and expiry checks |
+
+### Optional services (off unless enabled)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `MARZLITE_TELEGRAM_ENABLED` | off | `1` starts the Telegram bot (needs `TELEGRAM_API_TOKEN` and a configured admin) |
+| `TELEGRAM_API_TOKEN`, `TELEGRAM_ADMIN_ID`, `TELEGRAM_PROXY_URL`, `TELEGRAM_LOGGER_CHANNEL_ID`, `TELEGRAM_DEFAULT_VLESS_FLOW` | empty | as in Marzban |
+| `MARZLITE_BACKUP_ENABLED` | off | `1` enables backups from the panel |
+| `BACKUP_TELEGRAM_CHAT_ID` | empty | chat that receives the backup; the panel requires it, as the archive contains secrets |
+| `BACKUP_SERVICE_ENABLED` | off | backup settings are only read when true |
+| `BACKUP_TELEGRAM_BOT_KEY` | `TELEGRAM_API_TOKEN` | bot used for backups |
+| `BACKUP_CRON_SCHEDULE` | `0 * * * *` | backup schedule |
+| `BACKUP_MYSQL_CONTAINER` | `marzban-mysql-1` when compose runs MySQL | `none` uses the host's `mysqldump` |
+| `MARZLITE_NOTIFICATIONS_ENABLED` | off | `1` enables HTTPS webhooks and Discord targets |
+| `MARZLITE_OWNER_DISCORD_ENABLED` | off | `1` also allows the Discord targets stored per admin |
+| `WEBHOOK_ADDRESS`, `WEBHOOK_SECRET`, `DISCORD_WEBHOOK_URL`, `NOTIFY_*` | empty | as in Marzban |
+| `BILL_CURRENT_USAGE_ON_DELETE` | off | count a deleted user's current usage in billing |
 
 ## License
 
